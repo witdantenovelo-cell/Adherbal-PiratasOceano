@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poluição do Mar 🌊</title>
+  <link rel="stylesheet" href="style.css">
+    <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>🌊 Poluição do Mar 🌊</h1>
+    <p>Descubra curiosidades e veja os impactos da poluição nos oceanos</p>
+  </header>
+
+  <nav>
+    <button onclick="scrollToSection('curiosidades')">Curiosidades</button>
+    <button onclick="scrollToSection('impactos')">Impactos</button>
+    <button onclick="scrollToSection('galeria')">Galeria</button>
+    <button onclick="scrollToSection('acoes')">Ações</button>
+  </nav>
+
+  <section id="curiosidades">
+    <h2>Curiosidades sobre o Fundo do Mar</h2>
+    <p>
+      Você sabia que mais de 70% da Terra é coberta por oceanos, mas grande parte permanece inexplorada? 
+      Infelizmente, milhões de toneladas de plástico acabam no mar todos os anos, afetando diversas espécies.
+    </p>
+  </section>
+
+  <section id="impactos">
+    <h2>Impactos da Poluição Marinha</h2>
+    <p>
+      A poluição do mar ameaça a vida de peixes, tartarugas, golfinhos e lulas. 
+      Muitos animais confundem sacolas plásticas com alimentos e acabam se ferindo gravemente ou morrendo.
+    </p>
+  </section>
+
+  <section id="galeria">
+    <h2>Galeria do Mar Poluído</h2>
+    <div class="gallery">
+      <img src="static/20251031_1428_Tartaruga em Perigo Ambiental_simple_compose_01k8xmwe15fymvvg79x9mjn847.png" alt="Tartaruga nadando entre plásticos">
+      <img src="static/20251031_1431_Peixes em Mar Poluído_simple_compose_01k8xn2yvhfc8t5n9xw9armt60.png" alt="Peixe preso em rede de plástico">
+      <img src="static/20251031_1416_Lula no Mar Poluído_simple_compose_01k8xm7g8geth8zxs7avagtf32.png" alt="Lula com sacola na cabeça">
+      <img src="static/20251031_1419_Mar Poluído_simple_compose_01k8xmcnvsex79e2ddjdf4vtrt.png" alt="Mar poluído com garrafas e lixo">
+      <img src="static/20251107_1412_Tartaruga e Poluição_simple_compose_01k9fmr8sfezpasqt56awjvbh2.png" alt="Tartaruga sofrendo com poluição">
+      <img src="static/20251031_1405_Peixe em Rede Plástica_simple_compose_01k8xkk56mepjrv2ar9vb42dys.png" alt="Peixes nadando em mar poluído">
+    </div>
+  </section>
+
+  <section id="acoes">
+    <h2>O Que Podemos Fazer?</h2>
+    <p>
+      Reduza o uso de plásticos descartáveis, participe de campanhas de limpeza e ajude a conscientizar outras pessoas.
+      Pequenas ações fazem uma grande diferença para o planeta.
+    </p>
+
+    <div class="button-container">
+      <button class="func-btn" id="abrirIA">🤖 IA de Reconhecimento</button>
+      <button class="func-btn" id="btnAbrirChatbot">💬 Chat-bot</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>🌎 Feito com amor pela natureza • Projeto: Poluição do Mar © 2025</p>
+  </footer>
+
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+  <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+</body>
+</html>
